@@ -13,6 +13,14 @@ app.use(express.urlencoded({extended: true, limit:"16kb"}))
 app.use(express.static("public"))
 app.use(cookieParser())
 
+//routes import
+import userRouter from './routes/user.routes.js'
 
 
+//routes declaration
+// app.use("/users", userRouter)
+//good practice
+app.use("/api/v1/users",userRouter)
+// http://localhost:8000/users/register //this users will run on the local host like this
+//http://localhost:8000/api/v1/users/and the route you want to call
 export { app }

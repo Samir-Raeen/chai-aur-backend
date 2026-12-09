@@ -29,6 +29,9 @@ import dotenv from "dotenv";
 
 import mongoose from "mongoose";
 import connectDB from "./db/index.js";
+import express from "express";
+import {app} from "./app.js";
+// const app = express()
 
 dotenv.config({
     path: './env'
@@ -40,6 +43,6 @@ connectDB()
     })
 })
 .catch((error) => {
-    console.log("MONGO DB connection failed !!! ", err)
+    console.log("MONGO DB connection failed !!! ", error)
 })
 //App has been almost completed
