@@ -19,6 +19,10 @@ const userSchema = new Schema(
             index: true
 
         },
+        fullName: {
+            type: String,
+            required: true
+        },
         avatar: {
             type: String, //Cloudinary url
             required: true
@@ -42,11 +46,11 @@ const userSchema = new Schema(
     },{timestamps: true}
 )
 //using the pre hook for encryption and you can use save, validate and many more. These all are middlewares
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
     if(!this.isModified("password")) return next();
 
-    this.password = bcrypt.hash(this.password, 10) //ketna round lagawe k ba
-    next()
+    this.password = await bcrypt.hash(this.password, 10) //ketna round lagawe k ba
+    
 })
 
 //to design the custom methods
@@ -61,7 +65,7 @@ userSchema.methods.generateAccessToken = function(){
             _id: this._id,
             email: this.email,
             username: this.username,
-            fullName : this.fullname
+            fullName : this.fullName
         },
         process.env.ACCESS_TOKEN_SECRET,
         {

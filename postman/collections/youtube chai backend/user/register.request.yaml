@@ -1,0 +1,39 @@
+$kind: http-request
+url: "{{server}}/users/register"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: text
+      key: fullName
+      value: one
+      description: ""
+      disabled: false
+    - type: text
+      key: email
+      value: one@gmail.com
+      description: ""
+      disabled: false
+    - type: text
+      key: password
+      value: "123445"
+      description: ""
+      disabled: false
+    - type: text
+      key: username
+      value: one
+      description: ""
+      disabled: false
+    - type: file
+      key: avatar
+      src:
+        - postman-cloud:///1f1f5d52-c299-4d80-b6bc-64af10f4fdda
+      description: ""
+      disabled: false
+    - type: file
+      key: coverImage
+      src:
+        - postman-cloud:///1f1f5cc6-f6e2-4920-8fa9-636a1bca1b3b
+      description: ""
+      disabled: false
+order: 1000
