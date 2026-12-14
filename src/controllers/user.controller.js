@@ -5,6 +5,7 @@ import { uploadOnCloudinary } from "../utils/cloudnary.js";
 import { ApiResponse } from "../utils/ApiResponse.js";
 import jwt from "jsonwebtoken";
 
+//generating the refresh tokens
 const generateAccessAndRefreshTokens = async(userId) => {
     try{
         const user = await User.findById(userId)
@@ -21,7 +22,7 @@ const generateAccessAndRefreshTokens = async(userId) => {
     }
 }
 
-
+//Registering the user
 const registerUser = asyncHandler( async (req, res) => {
     //get user details from the frontend
     //validation - not empty
@@ -150,6 +151,7 @@ const loginUser = asyncHandler( async (req, res) => {
    )
 })
 
+//logging out the user
 const logoutUser = asyncHandler(async(req,res) => {
     await User.findByIdAndUpdate(
         req.user._id,
