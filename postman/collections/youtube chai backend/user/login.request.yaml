@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: "{{server}}/users/logout"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\": \"raeen@gmail.com\",\r
+
+    \    \"password\": \"12345678\"\r
+
+    }"
+order: 2000

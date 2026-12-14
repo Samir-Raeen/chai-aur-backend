@@ -47,7 +47,7 @@ const userSchema = new Schema(
 )
 //using the pre hook for encryption and you can use save, validate and many more. These all are middlewares
 userSchema.pre("save", async function () {
-    if(!this.isModified("password")) return next();
+    if(!this.isModified("password")) return ;
 
     this.password = await bcrypt.hash(this.password, 10) //ketna round lagawe k ba
     
