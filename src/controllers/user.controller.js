@@ -294,6 +294,14 @@ const updateUserAvatar = asyncHandler( async (req,res) => {
     const avatar = await uploadOnCloudinary(avatarLocalPath)
 
     //TODO delete old image - assignment
+    const existingUser = await User.findById(req.user?._id)
+    
+    if (existingUser?.avatar?.public_id){
+        await uploadOnCloudinary.uploader.destroy(
+            existingUser.avatar.public_id
+        );
+    }
+
    
 
     if (!avatar.url){
@@ -326,6 +334,14 @@ const updateUserCoverImage = asyncHandler( async (req,res) => {
     }
 
     const coverImage = await uploadOnCloudinary(coverImageLocalPath)
+
+    const existingUser = await User.findById(req.user?._id)
+
+    if (existingUser?.coverImage?.public_id){
+        await uploadOnCloudinary.uploader.destroy(
+            existingUser.coverImage.public_id
+        )
+    }
 
     if (!coverImage.url){
         throw new ApiError(400, "Error while uploading on coverImage")
