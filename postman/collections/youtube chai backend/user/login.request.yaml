@@ -1,6 +1,6 @@
 $kind: http-request
 description: ""
-url: "{{server}}/users/logout"
+url: "{{server}}/users/login"
 method: POST
 body:
   type: json
